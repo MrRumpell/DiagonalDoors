@@ -1,4 +1,7 @@
 build/
+.gradle/
+run/
+run-data/
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
 release/
