@@ -7,8 +7,6 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -70,8 +68,8 @@ public class DiagonalDoors {
                     BLOCKS.getEntries().stream().map(holder -> (Block) holder.get()).toArray(Block[]::new)));
 
     /** the invisible upper half every door uses: no state, no model, just the upper click box */
-    public static final DeferredHolder<Block, DiagonalDoorTopBlock> DOOR_TOP = BLOCKS.register("door_top",
-            () -> new DiagonalDoorTopBlock());
+    public static final DeferredHolder<Block, DiagonalDoorTopBlock> DOOR_TOP = BLOCKS.registerBlock("door_top",
+            props -> new DiagonalDoorTopBlock(props.strength(2.0F).noOcclusion().sound(SoundType.WOOD)));
 
     /** the tab vanilla doors live in */
     private static final ResourceLocation BUILDING_BLOCKS = ResourceLocation.withDefaultNamespace("building_blocks");
@@ -80,13 +78,17 @@ public class DiagonalDoors {
         for (String id : DOORS) {
             DoorMaterial material = id.startsWith("iron") ? DoorMaterial.IRON : DoorMaterial.WOOD;
 
-            CLOSED.put(id, BLOCKS.register(id,
-                    () -> new DiagonalDoorBlock(id, false, material, properties(material))));
-            OPEN.put(id, BLOCKS.register(id + "_open",
-                    () -> new DiagonalDoorBlock(id, true, material, properties(material))));
+            // registerBlock, not register: 1.21.4 needs the block's own id inside its
+            // properties, and registerBlock builds the properties with that id already set
+            CLOSED.put(id, BLOCKS.registerBlock(id,
+                    props -> new DiagonalDoorBlock(id, false, material, properties(material, props))));
+            OPEN.put(id, BLOCKS.registerBlock(id + "_open",
+                    props -> new DiagonalDoorBlock(id, true, material, properties(material, props))));
 
-            // every door has an item, even the iron one - you just can't click it open
-            ITEMS.register(id, () -> new BlockItem(blockFor(id, false), new Item.Properties()));
+            // every door has an item, even the iron one - you just can't click it open.
+            // registerSimpleBlockItem puts the item's own id in its properties, which 1.21.4
+            // needs before it can even work out the item's name
+            ITEMS.registerSimpleBlockItem(id, () -> blockFor(id, false));
         }
     }
 
@@ -121,18 +123,17 @@ public class DiagonalDoors {
         return (open ? OPEN : CLOSED).get(id).get();
     }
 
-    private static BlockBehaviour.Properties properties(DoorMaterial material) {
+    /** the properties registerBlock handed us, with this material's strength and sound on it */
+    private static BlockBehaviour.Properties properties(DoorMaterial material, BlockBehaviour.Properties props) {
+        props = props.noOcclusion();
+
         if (material == DoorMaterial.IRON) {
-            return BlockBehaviour.Properties.of()
-                    .strength(5.0F)
+            return props.strength(5.0F)
                     .sound(SoundType.METAL)
-                    .noOcclusion()
                     .requiresCorrectToolForDrops();
         }
 
-        return BlockBehaviour.Properties.of()
-                .strength(0.9F)
-                .sound(SoundType.WOOD)
-                .noOcclusion();
+        return props.strength(0.9F)
+                .sound(SoundType.WOOD);
     }
 }

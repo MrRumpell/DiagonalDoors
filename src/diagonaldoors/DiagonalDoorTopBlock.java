@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.redstone.Orientation;
@@ -32,8 +31,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class DiagonalDoorTopBlock extends Block {
 
-    public DiagonalDoorTopBlock() {
-        super(BlockBehaviour.Properties.of().strength(2.0F).noOcclusion().sound(SoundType.WOOD));
+    /** the properties come from registerBlock, which puts this block's id in them */
+    public DiagonalDoorTopBlock(BlockBehaviour.Properties properties) {
+        super(properties);
     }
 
     /** the door under this block, or null when there is not one */
