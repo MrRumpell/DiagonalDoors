@@ -6,8 +6,13 @@ cd "$(dirname "$0")"
 ./build.sh
 VERSION=$(grep -E '^version = ' src/META-INF/neoforge.mods.toml | head -1 | cut -d'"' -f2)
 
-mkdir -p release
-cp -f DiagonalDoorsJava.jar "release/DiagonalDoors-${VERSION}.jar"
-( cd release && sha256sum "DiagonalDoors-${VERSION}.jar" > "DiagonalDoors-${VERSION}.jar.sha256" )
+# the same mod version ships for more than one game version, so the file name
+# carries the game version too and the 1.21.1 file is never overwritten
+MC_VERSION="1.21.4"
 
-echo "release/DiagonalDoors-${VERSION}.jar"
+mkdir -p release
+NAME="DiagonalDoors-${VERSION}+${MC_VERSION}.jar"
+cp -f DiagonalDoorsJava.jar "release/$NAME"
+( cd release && sha256sum "$NAME" > "$NAME.sha256" )
+
+echo "release/$NAME"
