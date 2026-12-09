@@ -233,7 +233,11 @@ def unlock(door_id, vanilla_door):
 # the invisible upper half every door shares: no state, no model, just a click box
 write("assets/%s/blockstates/door_top.json" % NS,
       {"variants": {"": {"model": "%s:block/door_top" % NS}}})
-write("assets/%s/models/block/door_top.json" % NS, {"ambientocclusion": False, "elements": []})
+# It has no elements, but breaking it still asks the model for a particle texture.
+# Without one the game throws purple and black squares. The door's own break
+# particles use the right wood; this only answers the client's local prediction.
+write("assets/%s/models/block/door_top.json" % NS,
+      {"ambientocclusion": False, "textures": {"particle": "minecraft:block/oak_planks"}, "elements": []})
 
 lang = {}
 
