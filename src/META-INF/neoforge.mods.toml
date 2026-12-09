@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "diagonaldoors"
+version = "1.0.0"
+displayName = "Diagonal Doors"
+authors = "MrRumpell"
+description = '''
+A door that sits diagonally in its block, with a post in each of the two opposite corners.
+
+Closed and open are two separate blocks that swap on use or on a redstone change, so the door
+never lags behind or desyncs. Twelve variants: eleven woods and iron.
+
+Every post can be painted with any block, and unpainted again with an empty hand. Right-click
+anywhere on the leaf to open or close, even with a block in hand.
+'''
+
+[[dependencies.diagonaldoors]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.diagonaldoors]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"

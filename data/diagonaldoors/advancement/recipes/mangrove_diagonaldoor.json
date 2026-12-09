@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_door": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:mangrove_door"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_door"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "diagonaldoors:mangrove_diagonaldoor"
+    ]
+  }
+}

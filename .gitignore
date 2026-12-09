@@ -1,0 +1,9 @@
+build/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+release/
+run/
+.idea/
+.vscode/
+.DS_Store
+*.log

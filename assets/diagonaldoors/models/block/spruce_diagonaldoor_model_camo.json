@@ -1,0 +1,246 @@
+{
+  "render_type": "minecraft:cutout",
+  "format_version": "1.9.0",
+  "credit": "Made with Blockbench",
+  "textures": {
+    "2": "minecraft:block/spruce_log",
+    "3": "minecraft:block/spruce_log_top",
+    "particle": "minecraft:block/spruce_door_bottom",
+    "bottom": "minecraft:block/spruce_door_bottom",
+    "top": "minecraft:block/spruce_door_top"
+  },
+  "elements": [
+    {
+      "from": [
+        1.25,
+        0,
+        3.5
+      ],
+      "to": [
+        4.25,
+        16,
+        19.5
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          1.25,
+          0,
+          3.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            0,
+            16
+          ],
+          "texture": "#bottom"
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#bottom"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ],
+          "texture": "#bottom"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bottom"
+        },
+        "down": {
+          "uv": [
+            16,
+            13,
+            0,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#bottom"
+        }
+      }
+    },
+    {
+      "from": [
+        1.25,
+        15.9,
+        3.5
+      ],
+      "to": [
+        4.25,
+        32,
+        19.5
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          1.25,
+          0,
+          3.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            0,
+            16
+          ],
+          "texture": "#top"
+        },
+        "east": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#top"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3,
+            16
+          ],
+          "texture": "#top"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#top"
+        },
+        "up": {
+          "uv": [
+            0,
+            3,
+            16,
+            0
+          ],
+          "rotation": 90,
+          "texture": "#top"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "scale": [
+        0.12109,
+        0.12109,
+        0.12109
+      ]
+    },
+    "thirdperson_lefthand": {
+      "scale": [
+        0.11914,
+        0.11914,
+        0.11914
+      ]
+    },
+    "firstperson_righthand": {
+      "scale": [
+        0.14258,
+        0.14258,
+        0.14258
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        31.75,
+        0
+      ],
+      "scale": [
+        0.13281,
+        0.13281,
+        0.13281
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        1.75,
+        0
+      ],
+      "scale": [
+        0.23242,
+        0.23242,
+        0.23242
+      ]
+    },
+    "gui": {
+      "rotation": [
+        68.01,
+        87.82,
+        -32.32
+      ],
+      "translation": [
+        0,
+        -2.25,
+        0
+      ],
+      "scale": [
+        0.36523,
+        0.36523,
+        0.36523
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        44.75,
+        0
+      ],
+      "translation": [
+        0,
+        -3.75,
+        0.5
+      ],
+      "scale": [
+        0.51367,
+        0.51367,
+        0.51367
+      ]
+    },
+    "on_shelf": {
+      "rotation": [
+        0,
+        3.25,
+        0
+      ],
+      "scale": [
+        0.39453,
+        0.39453,
+        0.39453
+      ]
+    }
+  },
+  "ambientocclusion": false
+}

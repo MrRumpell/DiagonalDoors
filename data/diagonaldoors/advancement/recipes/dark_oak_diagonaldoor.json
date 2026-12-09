@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_door": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:dark_oak_door"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_door"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "diagonaldoors:dark_oak_diagonaldoor"
+    ]
+  }
+}

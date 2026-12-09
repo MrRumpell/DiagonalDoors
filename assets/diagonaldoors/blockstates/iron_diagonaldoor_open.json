@@ -1,0 +1,132 @@
+{
+  "variants": {
+    "facing=north,flip=false,side=false,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered",
+      "y": 0
+    },
+    "facing=north,flip=false,side=false,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_camo",
+      "y": 0
+    },
+    "facing=north,flip=false,side=true,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_side",
+      "y": 0
+    },
+    "facing=north,flip=false,side=true,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_side_camo",
+      "y": 0
+    },
+    "facing=north,flip=true,side=false,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror",
+      "y": 0
+    },
+    "facing=north,flip=true,side=false,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_camo",
+      "y": 0
+    },
+    "facing=north,flip=true,side=true,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_side",
+      "y": 0
+    },
+    "facing=north,flip=true,side=true,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_side_camo",
+      "y": 0
+    },
+    "facing=east,flip=false,side=false,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered",
+      "y": 90
+    },
+    "facing=east,flip=false,side=false,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_camo",
+      "y": 90
+    },
+    "facing=east,flip=false,side=true,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_side",
+      "y": 90
+    },
+    "facing=east,flip=false,side=true,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_side_camo",
+      "y": 90
+    },
+    "facing=east,flip=true,side=false,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror",
+      "y": 90
+    },
+    "facing=east,flip=true,side=false,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_camo",
+      "y": 90
+    },
+    "facing=east,flip=true,side=true,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_side",
+      "y": 90
+    },
+    "facing=east,flip=true,side=true,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_side_camo",
+      "y": 90
+    },
+    "facing=south,flip=false,side=false,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered",
+      "y": 180
+    },
+    "facing=south,flip=false,side=false,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_camo",
+      "y": 180
+    },
+    "facing=south,flip=false,side=true,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_side",
+      "y": 180
+    },
+    "facing=south,flip=false,side=true,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_side_camo",
+      "y": 180
+    },
+    "facing=south,flip=true,side=false,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror",
+      "y": 180
+    },
+    "facing=south,flip=true,side=false,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_camo",
+      "y": 180
+    },
+    "facing=south,flip=true,side=true,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_side",
+      "y": 180
+    },
+    "facing=south,flip=true,side=true,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_side_camo",
+      "y": 180
+    },
+    "facing=west,flip=false,side=false,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered",
+      "y": 270
+    },
+    "facing=west,flip=false,side=false,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_camo",
+      "y": 270
+    },
+    "facing=west,flip=false,side=true,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_side",
+      "y": 270
+    },
+    "facing=west,flip=false,side=true,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_side_camo",
+      "y": 270
+    },
+    "facing=west,flip=true,side=false,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror",
+      "y": 270
+    },
+    "facing=west,flip=true,side=false,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_camo",
+      "y": 270
+    },
+    "facing=west,flip=true,side=true,camo=false": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_side",
+      "y": 270
+    },
+    "facing=west,flip=true,side=true,camo=true": {
+      "model": "diagonaldoors:block/iron_diagonaldoor_model_powered_mirror_side_camo",
+      "y": 270
+    }
+  }
+}

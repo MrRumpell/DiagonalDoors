@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "diagonal_doors",
+  "ingredients": [
+    {
+      "item": "minecraft:oak_door"
+    }
+  ],
+  "result": {
+    "id": "diagonaldoors:diagonaldoor",
+    "count": 1
+  }
+}
