@@ -4,8 +4,6 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Proxy;
 import java.util.Set;
 
-import com.mojang.datafixers.types.Type;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -35,11 +33,12 @@ final class DoorEntityTypes {
                     new Class<?>[] { supplierType },
                     (proxy, method, args) -> new DiagonalDoorBlockEntity((BlockPos) args[0], (BlockState) args[1]));
 
+            // 1.21.4 dropped the datafixer Type argument: it is (supplier, blocks) now
             Constructor<BlockEntityType> constructor = BlockEntityType.class.getDeclaredConstructor(
-                    supplierType, Set.class, Type.class);
+                    supplierType, Set.class);
             constructor.setAccessible(true);
 
-            return constructor.newInstance(supplier, Set.of(blocks), null);
+            return constructor.newInstance(supplier, Set.of(blocks));
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("could not build the diagonal door block entity type", e);
         }

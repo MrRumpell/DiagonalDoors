@@ -3,9 +3,7 @@
   "category": "building",
   "group": "diagonal_doors",
   "ingredients": [
-    {
-      "item": "minecraft:crimson_door"
-    }
+    "minecraft:crimson_door"
   ],
   "result": {
     "id": "diagonaldoors:crimson_diagonaldoor",

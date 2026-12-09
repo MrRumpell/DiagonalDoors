@@ -3,9 +3,7 @@
   "category": "building",
   "group": "diagonal_doors",
   "ingredients": [
-    {
-      "item": "minecraft:spruce_door"
-    }
+    "minecraft:spruce_door"
   ],
   "result": {
     "id": "diagonaldoors:spruce_diagonaldoor",

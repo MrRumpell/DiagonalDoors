@@ -3,9 +3,7 @@
   "category": "building",
   "group": "diagonal_doors",
   "ingredients": [
-    {
-      "item": "minecraft:mangrove_door"
-    }
+    "minecraft:mangrove_door"
   ],
   "result": {
     "id": "diagonaldoors:mangrove_diagonaldoor",

@@ -210,7 +210,8 @@ def recipe(door_id, vanilla_door):
         "type": "minecraft:crafting_shapeless",
         "category": "building",
         "group": "diagonal_doors",
-        "ingredients": [{"item": "minecraft:" + vanilla_door}],
+        # 1.21.4 writes a plain item id here, the same way the vanilla recipes do
+        "ingredients": ["minecraft:" + vanilla_door],
         "result": {"id": "%s:%s" % (NS, door_id), "count": 1},
     }
 
@@ -269,6 +270,10 @@ for door_id, name, log, log_top, top, bottom in DOORS:
         write("assets/%s/models/block/%s.json" % (NS, model_name), model)
 
     write("assets/%s/models/item/%s.json" % (NS, door_id), {"parent": "%s:block/%s" % (NS, closed_model)})
+
+    # 1.21.4 wants a client item definition per item, pointing at the model above
+    write("assets/%s/items/%s.json" % (NS, door_id),
+          {"model": {"type": "minecraft:model", "model": "%s:item/%s" % (NS, door_id)}})
 
     closed_pair = (closed_model, closed_camo)
     opened_models = {

@@ -4,14 +4,15 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# 1.21.4 / NeoForge 21.4.x branch
 L="/home/devinb/.local/share/multimc/libraries"
-MC="$L/net/minecraft/client/1.21.1-20240808.144430/client-1.21.1-20240808.144430-srg.jar"
-NF="$L/net/neoforged/neoforge/21.1.235/neoforge-21.1.235-universal.jar"
+MC="$L/net/minecraft/client/1.21.4-20241203.161809/client-1.21.4-20241203.161809-srg.jar"
+NF="$L/net/neoforged/neoforge/21.4.161/neoforge-21.4.161-universal.jar"
 BUS="$L/net/neoforged/bus/8.0.5/bus-8.0.5.jar"
-LOADER="$L/net/neoforged/fancymodloader/loader/4.0.42/loader-4.0.42.jar"
+LOADER="$L/net/neoforged/fancymodloader/loader/4.0.45/loader-4.0.45.jar"
 JOML=$(find "$L/org/joml" -name "joml-*.jar" | grep -v sources | head -1)
 DIST="$L/net/neoforged/mergetool/2.0.0/mergetool-2.0.0-api.jar"   # net.neoforged.api.distmarker.Dist
-MODS="/home/devinb/.local/share/multimc/instances/DEV NeoForge 1.21.1/.minecraft/mods"
+MODS="/home/devinb/.local/share/multimc/instances/DEV NeoForge 1.21.4/.minecraft/mods"
 
 # libraries MC itself needs to typecheck against (datafixerupper, brigadier, ...)
 EXTRA=$(find "$L/com/mojang" -name "*.jar" | grep -viE "sources|javadoc|1.7.9|1.5.13" | tr "\n" ":")

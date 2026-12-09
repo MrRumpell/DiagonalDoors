@@ -3,9 +3,7 @@
   "category": "building",
   "group": "diagonal_doors",
   "ingredients": [
-    {
-      "item": "minecraft:warped_door"
-    }
+    "minecraft:warped_door"
   ],
   "result": {
     "id": "diagonaldoors:warped_diagonaldoor",

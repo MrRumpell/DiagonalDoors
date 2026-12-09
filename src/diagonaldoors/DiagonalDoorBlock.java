@@ -6,7 +6,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -22,10 +21,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.BooleanOp;
 
 import java.util.ArrayList;
@@ -43,7 +43,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class DiagonalDoorBlock extends Block implements EntityBlock {
 
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     /** which post the leaf hinges from: false = the first post, true = the other one */
     public static final BooleanProperty FLIP = BooleanProperty.create("flip");
 
@@ -315,7 +315,7 @@ public class DiagonalDoorBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    protected boolean propagatesSkylightDown(BlockState state) {
         return true;
     }
 
@@ -548,7 +548,7 @@ public class DiagonalDoorBlock extends Block implements EntityBlock {
     // ------------------------------------------------------------------ open / close
 
     @Override
-    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         // sneak + click the leaf: turn the door round onto the other post
         if (wantsFlip(player, stack, state, hit)) {
@@ -557,7 +557,7 @@ public class DiagonalDoorBlock extends Block implements EntityBlock {
                 player.swing(hand, true);
             }
 
-            return ItemInteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS;
         }
 
         if (DiagonalDoors.CAMO_ENABLED && isPostHit(state, hit)) {
@@ -568,7 +568,7 @@ public class DiagonalDoorBlock extends Block implements EntityBlock {
                     player.swing(hand, true);
                 }
 
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
             }
 
             // sneak with an empty hand puts the door's own texture back
@@ -578,16 +578,16 @@ public class DiagonalDoorBlock extends Block implements EntityBlock {
                     player.swing(hand, true);
                 }
 
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
             }
         }
 
         if (!material.handOperable) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; // iron door: redstone only
+            return InteractionResult.TRY_WITH_EMPTY_HAND; // iron door: redstone only
         }
 
         if (player.isShiftKeyDown()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; // sneak to build against it
+            return InteractionResult.TRY_WITH_EMPTY_HAND; // sneak to build against it
         }
 
         if (!level.isClientSide) {
@@ -596,7 +596,7 @@ public class DiagonalDoorBlock extends Block implements EntityBlock {
         }
 
         // SUCCESS on both sides: the held item is never used, so no placement flash
-        return ItemInteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     @Override
@@ -749,7 +749,7 @@ public class DiagonalDoorBlock extends Block implements EntityBlock {
     // ------------------------------------------------------------------ redstone
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos,
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, Orientation orientation,
             boolean movedByPiston) {
         if (level.isClientSide) {
             return;

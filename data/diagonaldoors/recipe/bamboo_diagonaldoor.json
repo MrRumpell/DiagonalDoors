@@ -3,9 +3,7 @@
   "category": "building",
   "group": "diagonal_doors",
   "ingredients": [
-    {
-      "item": "minecraft:bamboo_door"
-    }
+    "minecraft:bamboo_door"
   ],
   "result": {
     "id": "diagonaldoors:bamboo_diagonaldoor",
