@@ -234,7 +234,9 @@ def unlock(door_id, vanilla_door):
 # the invisible upper half every door shares: no state, no model, just a click box
 write("assets/%s/blockstates/door_top.json" % NS,
       {"variants": {"": {"model": "%s:block/door_top" % NS}}})
-write("assets/%s/models/block/door_top.json" % NS, {"ambientocclusion": False, "elements": []})
+# it has no elements, but 1.21.4 still wants a particle texture named in the model
+write("assets/%s/models/block/door_top.json" % NS,
+      {"ambientocclusion": False, "textures": {"particle": "minecraft:block/oak_planks"}, "elements": []})
 
 lang = {}
 
