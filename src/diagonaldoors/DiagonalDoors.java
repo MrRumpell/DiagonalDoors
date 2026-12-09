@@ -4,23 +4,23 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import net.minecraft.core.registries.Registries;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Registers every door pair.
@@ -34,10 +34,12 @@ public class DiagonalDoors {
 
     public static final String MODID = "diagonaldoors";
 
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
+    public static final DeferredRegister<Block> BLOCKS =
+            DeferredRegister.create(ForgeRegistries.BLOCKS, MODID);
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
 
     /**
      * Half the posts' painting feature, so it can be switched off in one place:
@@ -60,8 +62,8 @@ public class DiagonalDoors {
             "iron_diagonaldoor",
     };
 
-    private static final Map<String, DeferredHolder<Block, DiagonalDoorBlock>> CLOSED = new HashMap<>();
-    private static final Map<String, DeferredHolder<Block, DiagonalDoorBlock>> OPEN = new HashMap<>();
+    private static final Map<String, RegistryObject<DiagonalDoorBlock>> CLOSED = new HashMap<>();
+    private static final Map<String, RegistryObject<DiagonalDoorBlock>> OPEN = new HashMap<>();
 
     /** one block entity type for every door half: it remembers the painted post texture */
     public static final Supplier<BlockEntityType<DiagonalDoorBlockEntity>> DOOR_ENTITY = BLOCK_ENTITIES.register(
@@ -70,7 +72,7 @@ public class DiagonalDoors {
                     BLOCKS.getEntries().stream().map(holder -> (Block) holder.get()).toArray(Block[]::new)));
 
     /** the invisible upper half every door uses: no state, no model, just the upper click box */
-    public static final DeferredHolder<Block, DiagonalDoorTopBlock> DOOR_TOP = BLOCKS.register("door_top",
+    public static final RegistryObject<DiagonalDoorTopBlock> DOOR_TOP = BLOCKS.register("door_top",
             () -> new DiagonalDoorTopBlock());
 
     /** the tab vanilla doors live in */
@@ -90,7 +92,9 @@ public class DiagonalDoors {
         }
     }
 
-    public DiagonalDoors(IEventBus modBus, ModContainer container) {
+    public DiagonalDoors(FMLJavaModLoadingContext context) {
+        IEventBus modBus = context.getModEventBus();
+
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);

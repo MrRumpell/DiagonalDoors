@@ -9,7 +9,7 @@ block id, NBT key or blockstate property name on a branch that is published.
 | -------------------------- | ------------------- | ----------- | ----- |
 | NeoForge 1.21.1            | `main`               | released    | 1.0.0, CurseForge |
 | NeoForge 1.21.4            | `neoforge-1.21.4`    | released    | 1.0.0+1.21.4 |
-| Forge 1.21.1               | `forge-1.21.1`       | in progress | loader port of `main` |
+| Forge 1.21.1               | `forge-1.21.1`       | built       | needs a Forge 1.21.1 test instance |
 | Fabric 1.21.1              | `fabric-1.21.1`      | next        | loader rewrite, assets unchanged |
 | Forge 1.21.4               | `forge-1.21.4`       | later       | loader port of `neoforge-1.21.4` |
 | Fabric 1.21.4              | `fabric-1.21.4`      | later       | loader rewrite, assets unchanged |
@@ -39,8 +39,12 @@ changed.
 - **NeoForge 1.21.x** - `./build.sh`, plain `javac` against the jars in the
   MultiMC libraries folder. No Gradle needed, because NeoForge runs on Mojang's
   official names.
-- **Forge and Fabric** - Gradle is required. Both run on obfuscated or
-  intermediary names, so a plain `javac` build produces a jar that cannot run.
+- **Forge 1.21.1** - `./gradlew build`, ForgeGradle 7 with the official
+  mappings. The output is `build/libs/DiagonalDoorsJava-1.0.0.jar`. Forge 1.21.1
+  turned out to be official-named too, but its build still needs Gradle because
+  ForgeGradle fetches and patches the game.
+- **Fabric** - Gradle is required. Fabric runs on intermediary names, so a
+  plain `javac` build produces a jar that cannot run.
 
 ## Order, and why
 

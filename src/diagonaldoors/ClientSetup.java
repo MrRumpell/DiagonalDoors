@@ -1,6 +1,6 @@
 package diagonaldoors;
 
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 
 /**
  * Client only. Only loaded when the game is running with a client, which is why
